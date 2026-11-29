@@ -22,6 +22,11 @@ jobs:
       - name: Install dependencies
         run: go mod tidy
 
+      # Создаю пустую таблицу в базе данных, чтобы тесты могли с ней работать
+      - name: Init DB
+        run: |
+          docker run --rm -v "$PWD":/app -w /app keinos/sqlite3 sqlite3 tracker.db "CREATE TABLE IF NOT EXISTS parcel (number INTEGER PRIMARY KEY AUTOINCREMENT, client INTEGER, status TEXT, address TEXT, created_at TEXT);"
+
       - name: Run tests
         run: go test -v ./...
 
